@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="720"
+            prefWidth="1280"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="modules.dashboard.controller.DashboardController">
+
+    <!-- CONTENT -->
+
+    <center>
+
+    <AnchorPane fx:id="contentPane">
+
+        <VBox spacing="20"
+              styleClass="main-content">
+
+            <children>
+
+                <!-- HEADER -->
+
+                <HBox styleClass="header">
+
+                    <children>
+
+                        <Label text="Dashboard"
+                               styleClass="header-title"/>
+
+                    </children>
+
+                </HBox>
+
+                <!-- STATISTIC -->
+
+                <HBox spacing="20">
+
+                    <children>
+
+                        <VBox styleClass="card">
+
+                            <children>
+
+                                <Label text="Total Pelanggan"
+                                       styleClass="card-title"/>
+
+                                <Label fx:id="lblTotalPelanggan"
+                                       text="0"
+                                       styleClass="card-value"/>
+
+                            </children>
+
+                        </VBox>
+
+                        <VBox styleClass="card">
+
+                            <children>
+
+                                <Label text="Total Transaksi"
+                                       styleClass="card-title"/>
+
+                                <Label fx:id="lblTotalTransaksi"
+                                       text="0"
+                                       styleClass="card-value"/>
+
+                            </children>
+
+                        </VBox>
+
+                        <VBox styleClass="card">
+
+                            <children>
+
+                                <Label text="Laundry Diproses"
+                                       styleClass="card-title"/>
+
+                                <Label fx:id="lblLaundryProses"
+                                       text="0"
+                                       styleClass="card-value"/>
+
+                            </children>
+
+                        </VBox>
+
+                        <VBox styleClass="card">
+
+                            <children>
+
+                                <Label text="Laundry Selesai"
+                                       styleClass="card-title"/>
+
+                                <Label fx:id="lblLaundrySelesai"
+                                       text="0"
+                                       styleClass="card-value"/>
+
+                            </children>
+
+                        </VBox>
+
+                        <VBox styleClass="card">
+
+                            <children>
+
+                                <Label text="Pendapatan Hari Ini"
+                                       styleClass="card-title"/>
+
+                                <Label fx:id="lblPendapatan"
+                                       text="0"
+                                       styleClass="card-value"/>
+
+                            </children>
+
+                        </VBox>
+
+                    </children>
+
+                </HBox>
+
+                <!-- CHART -->
+
+                <VBox styleClass="chart-card"
+                      spacing="10">
+
+                    <children>
+
+                        <Label text="Grafik Pendapatan"
+                               styleClass="section-title"/>
+
+                        <LineChart prefHeight="300">
+
+                            <xAxis>
+                                <CategoryAxis label="Hari"/>
+                            </xAxis>
+
+                            <yAxis>
+                                <NumberAxis label="Pendapatan"/>
+                            </yAxis>
+
+                        </LineChart>
+
+                    </children>
+
+                </VBox>
+
+                <!-- TABLE -->
+
+                <VBox styleClass="table-card"
+                      spacing="10">
+
+                    <children>
+
+                        <Label text="Antrian Laundry Aktif"
+                               styleClass="section-title"/>
+
+                        <TableView prefHeight="250">
+
+                            <columns>
+
+                                <TableColumn text="Kode"/>
+                                <TableColumn text="Pelanggan"/>
+                                <TableColumn text="Layanan"/>
+                                <TableColumn text="Status"/>
+                                <TableColumn text="Estimasi"/>
+                                <TableColumn text="Aksi"/>
+
+                            </columns>
+
+                        </TableView>
+
+                    </children>
+
+                </VBox>
+
+            </children>
+
+        </VBox>
+
+    </AnchorPane>
+
+    </center>
+
+</BorderPane>

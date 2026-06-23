@@ -1,0 +1,174 @@
+/* ================================================================
+   laundry.css
+   Style terpusat untuk aplikasi LaundryPro.
+   Sebelumnya style-style ini ditulis inline berulang di setiap FXML.
+   Dengan dipindah ke sini, perubahan warna/font cukup di satu tempat.
+   ================================================================ */
+
+/* ── Warna utama aplikasi ───────────────────────────────────────── */
+/* Biru utama  : #2563EB   (tombol, aksen, teks penting)            */
+/* Abu terang  : #64748B   (teks sekunder)                          */
+/* Abu border  : #E2E8F0   (garis pembatas, border card)            */
+/* Latar halaman: #EEF2F7                                           */
+
+/* ── Label judul seksi (contoh: "Pilih Pelanggan", "Berat (KG)") ─ */
+.label-judul {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #374151;
+}
+
+/* ── Label keterangan kecil di bawah judul ─────────────────────── */
+.label-sub {
+    -fx-font-size: 13px;
+    -fx-text-fill: #94A3B8;
+}
+
+/* ── Label teks sekunder (Kembalian, Total Tagihan, dsb.) ──────── */
+.label-sekunder {
+    -fx-font-size: 14px;
+    -fx-text-fill: #64748B;
+}
+
+/* ── Input field standar ────────────────────────────────────────── */
+.input-standar {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 12 14;
+    -fx-font-size: 14px;
+}
+
+/* ── Tombol utama (biru, simpan / tambah) ───────────────────────── */
+.btn-utama {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 13;
+    -fx-cursor: hand;
+}
+
+/* ── Tombol sekunder (abu, reset / batal) ───────────────────────── */
+.btn-sekunder {
+    -fx-background-color: white;
+    -fx-text-fill: #64748B;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-border-width: 1;
+    -fx-font-size: 14px;
+    -fx-padding: 13;
+    -fx-cursor: hand;
+}
+
+/* ── Tombol link transparan (Lihat Semua, Tambah Pelanggan Baru) ── */
+.btn-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: #2563EB;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+}
+
+/* ── Card / panel putih dengan shadow ringan ────────────────────── */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-padding: 26;
+    -fx-effect: dropshadow(gaussian, #0000000D, 10, 0, 0, 3);
+}
+
+/* ── Card statistik (Hari Ini, Proses, Selesai) ─────────────────── */
+.card-stat {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-padding: 22;
+    -fx-effect: dropshadow(gaussian, #0000000D, 10, 0, 0, 3);
+}
+
+/* ── Angka besar di card statistik ─────────────────────────────── */
+.stat-angka {
+    -fx-font-size: 42px;
+    -fx-font-weight: bold;
+}
+
+/* ── Badge nomor transaksi (kotak biru kecil di pojok kanan atas) ─ */
+.badge-no-trx {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2563EB;
+    -fx-background-color: #EFF6FF;
+    -fx-background-radius: 8;
+    -fx-padding: 5 14;
+}
+
+/* ── Badge jumlah layanan (misal: "3 layanan") ──────────────────── */
+.badge-jumlah {
+    -fx-background-color: #EFF6FF;
+    -fx-background-radius: 12;
+    -fx-text-fill: #2563EB;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 12;
+}
+
+/* ── Kotak info pelanggan yang sudah dipilih (hijau) ────────────── */
+.box-pelanggan-dipilih {
+    -fx-background-color: #F0FDF4;
+    -fx-background-radius: 10;
+    -fx-border-color: #BBF7D0;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 14;
+}
+
+/* ── Nama pelanggan di dalam kotak hijau ────────────────────────── */
+.label-nama-pelanggan {
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+    -fx-text-fill: #15803D;
+}
+
+/* ── TableView tanpa border luar ────────────────────────────────── */
+.tabel-bersih {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-font-size: 14px;
+}
+
+/* ── TableView dengan border tipis (tabel detail layanan) ──────── */
+.tabel-detail {
+    -fx-background-color: white;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-size: 14px;
+}
+
+/* ── Header halaman (putih, border bawah) ───────────────────────── */
+.header-halaman {
+    -fx-background-color: white;
+    -fx-padding: 10 15;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 0 0 1 0;
+}
+
+/* ── Search bar di header ───────────────────────────────────────── */
+.search-bar {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 22;
+    -fx-background-radius: 22;
+    -fx-padding: 5 20;
+}

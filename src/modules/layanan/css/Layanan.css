@@ -1,0 +1,11 @@
+/* Efek saat mouse menyentuh tombol Edit */
+.btn-edit-hover:hover {
+    -fx-background-color: #cbd5e1; 
+    -fx-text-fill: #1e293b;
+}
+
+/* Efek saat mouse menyentuh tombol Hapus */
+.btn-hapus-hover:hover {
+    -fx-background-color: #fca5a5;
+    -fx-text-fill: #991b1b;
+}

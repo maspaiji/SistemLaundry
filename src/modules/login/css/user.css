@@ -1,0 +1,97 @@
+.main { -fx-background-color: #f8fafc00; -fx-padding: 40px; }
+
+.card {
+    -fx-background-color: white;
+    -fx-padding: 35px;
+    -fx-background-radius: 15px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 15, 0, 0, 5);
+}
+
+.judul { 
+  -fx-font-size: 24px; 
+  -fx-font-weight: bold; 
+  -fx-text-fill: #0F172A; 
+}
+
+.subjudul { 
+  -fx-font-size: 14px; 
+  -fx-text-fill: #64748B; 
+}
+
+.labelInput { 
+  -fx-font-size: 14px; 
+  -fx-font-weight: bold; 
+  -fx-text-fill: #334155; 
+}
+
+/* Form input */
+.inputTeks, .comboBox, .inputAlamat {
+    -fx-font-size: 14px;
+    -fx-padding: 12px;
+    -fx-background-radius: 8px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 8px;
+    -fx-background-color: #F8FAFC;
+    -fx-min-width: 380px;
+}
+
+.inputAlamat { 
+  -fx-padding: 0; 
+  -fx-background-insets: 0; 
+}
+
+.inputAlamat .viewport, .inputAlamat .content { 
+  -fx-background-color: transparent; 
+  -fx-background-insets: 0; 
+}
+.inputAlamat .content { 
+  -fx-padding: 10px; 
+}
+
+/* Tombol */
+.btnSimpan, .btnUbah, .btnHapus, .btnBersih {
+    -fx-font-size: 15px; 
+    -fx-padding: 12px; 
+    -fx-font-weight: bold; 
+    -fx-cursor: hand; 
+    -fx-background-radius: 8px; 
+    -fx-text-fill: white;
+}
+
+.btnSimpan { 
+  -fx-background-color: #10B981; 
+}
+
+.btnUbah   { 
+  -fx-background-color: #F59E0B; 
+}
+
+.btnHapus  { 
+  -fx-background-color: #EF4444; 
+}
+
+.btnBersih { 
+  -fx-background-color: #F1F5F9; 
+  -fx-text-fill: #475569; 
+}
+
+/* Tabel */
+.tabel {
+    -fx-font-size: 15px;
+    -fx-fixed-cell-size: 50px;
+    -fx-background-color: transparent;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 8px;
+}
+
+.tabel .table-cell { 
+  -fx-alignment: CENTER_LEFT; 
+  -fx-padding: 0 10px; 
+}
+
+.tabel .column-header {
+    -fx-background-color: #F1F5F9;
+    -fx-padding: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E293B;
+}

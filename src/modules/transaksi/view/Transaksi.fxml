@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<!--
+    Transaksi.fxml — versi dirapikan
+    Perubahan utama:
+    - Inline style yang berulang diganti dengan styleClass dari laundry.css
+    - Setiap styleClass diberi komentar singkat agar mudah ditelusuri
+-->
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.TransaksiController"
+      prefWidth="1140" prefHeight="820"
+      style="-fx-background-color: #EEF2F7;">
+
+    <!-- ══ HEADER ══════════════════════════════════════════════ -->
+    <HBox alignment="CENTER_LEFT" styleClass="header-halaman">
+
+        <Label text="Transaksi Baru"
+               style="-fx-font-size: 22px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #2563EB;"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <!-- Search bar -->
+        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="search-bar">
+            <Label text="🔍" style="-fx-font-size: 15px; -fx-text-fill: #94A3B8;"/>
+            <TextField fx:id="txtCariTransaksi"
+                       promptText="Cari transaksi..."
+                       prefWidth="240"
+                       onAction="#handleCariTransaksi"
+                       style="-fx-background-color: transparent;
+                              -fx-border-color: transparent;
+                              -fx-font-size: 14px;
+                              -fx-text-fill: #374151;"/>
+        </HBox>
+    </HBox>
+
+    <!-- ══ KONTEN UTAMA ════════════════════════════════════════ -->
+    <HBox spacing="0" VBox.vgrow="ALWAYS">
+
+        <!-- ── PANEL KIRI: Form Input ─────────────────────── -->
+        <ScrollPane fitToWidth="true"
+                    prefWidth="530"
+                    style="-fx-background-color: transparent;
+                           -fx-background: transparent;
+                           -fx-border-color: #E2E8F0;
+                           -fx-border-width: 0 1 0 0;">
+            <VBox style="-fx-padding: 26;">
+
+                <!-- Card form utama -->
+                <VBox spacing="20" styleClass="card">
+
+                    <!-- Judul card + nomor transaksi -->
+                    <HBox alignment="CENTER_LEFT">
+                        <VBox HBox.hgrow="ALWAYS" spacing="4">
+                            <Label text="Detail Pesanan"
+                                   style="-fx-font-size: 18px;
+                                          -fx-font-weight: bold;
+                                          -fx-text-fill: #1E293B;"/>
+                            <Label text="Catat transaksi laundry baru" styleClass="label-sub"/>
+                        </VBox>
+                        <VBox alignment="CENTER_RIGHT" spacing="3">
+                            <Label text="No. Transaksi" styleClass="label-sub"/>
+                            <Label fx:id="lblNoTransaksi"
+                                   text="TRX---------"
+                                   styleClass="badge-no-trx"/>
+                        </VBox>
+                    </HBox>
+
+                    <Separator/>
+
+                    <!-- ── Pilih Pelanggan ───────────────── -->
+                    <VBox spacing="8">
+                        <Label text="Pilih Pelanggan" styleClass="label-judul"/>
+
+                        <!-- Autocomplete -->
+                        <VBox spacing="0">
+                            <TextField fx:id="txtCariPelanggan"
+                                       promptText="🔍  Pilih atau cari pelanggan..."
+                                       styleClass="input-standar"
+                                       style="-fx-border-radius: 8 8 0 0;
+                                              -fx-background-radius: 8 8 0 0;"/>
+                            <ListView fx:id="listAutocomplete"
+                                      prefHeight="0"
+                                      style="-fx-background-color: white;
+                                             -fx-border-color: #CBD5E1;
+                                             -fx-border-width: 0 1 1 1;
+                                             -fx-border-radius: 0 0 8 8;
+                                             -fx-font-size: 14px;"/>
+                        </VBox>
+
+                        <!-- Kotak info pelanggan terpilih -->
+                        <VBox fx:id="boxPelangganDipilih"
+                              visible="false" managed="false"
+                              spacing="5"
+                              styleClass="box-pelanggan-dipilih">
+                            <HBox alignment="CENTER_LEFT">
+                                <Label fx:id="lblNamaPelanggan"
+                                       text=""
+                                       HBox.hgrow="ALWAYS"
+                                       styleClass="label-nama-pelanggan"/>
+                            </HBox>
+                            <Label fx:id="lblHpPelanggan" text=""
+                                   style="-fx-font-size: 13px; -fx-text-fill: #166534;"/>
+                            <Label fx:id="lblAlamatPelanggan" text=""
+                                   style="-fx-font-size: 13px; -fx-text-fill: #64748B;"/>
+                        </VBox>
+
+                        <!-- Link tambah pelanggan baru -->
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="* Belum terdaftar?" styleClass="label-sub"/>
+                            <Button text="Tambah Pelanggan Baru"
+                                    fx:id="btnPelangganBaru"
+                                    onAction="#handlePelangganBaru"
+                                    styleClass="btn-link"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- ── Pilih Layanan + Berat ─────────── -->
+                    <HBox spacing="16" alignment="BOTTOM_LEFT">
+                        <VBox spacing="7" HBox.hgrow="ALWAYS">
+                            <Label text="Jenis Layanan" styleClass="label-judul"/>
+                            <ComboBox fx:id="cboLayanan"
+                                      promptText="--Pilih--"
+                                      maxWidth="Infinity"
+                                      styleClass="input-standar"/>
+                        </VBox>
+                        <VBox spacing="7" prefWidth="140">
+                            <Label text="Berat (KG)" styleClass="label-judul"/>
+                            <HBox alignment="CENTER_LEFT"
+                                  style="-fx-background-color: #F8FAFC;
+                                         -fx-border-color: #CBD5E1;
+                                         -fx-border-radius: 8;
+                                         -fx-background-radius: 8;
+                                         -fx-padding: 0 12 0 0;">
+                                <TextField fx:id="txtBerat"
+                                           promptText="0.0"
+                                           HBox.hgrow="ALWAYS"
+                                           style="-fx-background-color: transparent;
+                                                  -fx-border-color: transparent;
+                                                  -fx-padding: 11 8;
+                                                  -fx-font-size: 14px;"/>
+                                <Label text="Kg" styleClass="label-sub"/>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Tombol tambah layanan -->
+                    <Button text="+ Tambah ke Daftar"
+                            fx:id="btnTambahLayanan"
+                            onAction="#handleTambahLayanan"
+                            maxWidth="Infinity"
+                            styleClass="btn-utama"/>
+
+                    <!-- Tabel daftar layanan yang sudah ditambahkan -->
+                    <VBox fx:id="boxDaftarLayanan"
+                          visible="false" managed="false"
+                          spacing="10">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Layanan Dipilih"
+                                   HBox.hgrow="ALWAYS"
+                                   styleClass="label-judul"/>
+                            <Label fx:id="lblJumlahLayanan"
+                                   text="0 layanan"
+                                   styleClass="badge-jumlah"/>
+                        </HBox>
+                        <TableView fx:id="tblDetail"
+                                   prefHeight="120"
+                                   styleClass="tabel-detail">
+                            <columns>
+                                <TableColumn fx:id="colNamaLayanan"  text="Layanan"     prefWidth="135"/>
+                                <TableColumn fx:id="colBerat"        text="Berat"       prefWidth="68"/>
+                                <TableColumn fx:id="colHargaPerKg"   text="Tarif/kg"    prefWidth="95"/>
+                                <TableColumn fx:id="colSubtotal"     text="Subtotal"    prefWidth="100"/>
+                                <TableColumn fx:id="colEstimasiDetail" text="Est. Selesai" prefWidth="100"/>
+                                <TableColumn fx:id="colAksi"         text=""            prefWidth="40"/>
+                            </columns>
+                            <placeholder>
+                                <Label text="Belum ada layanan" styleClass="label-sub"/>
+                            </placeholder>
+                        </TableView>
+                    </VBox>
+
+                    <!-- ── Catatan Khusus ────────────────── -->
+                    <VBox spacing="7">
+                        <Label text="Catatan Khusus (Opsional)" styleClass="label-judul"/>
+                        <TextArea fx:id="txtCatatan"
+                                  promptText="Misal: Jangan dicampur warna putih..."
+                                  prefHeight="60"
+                                  styleClass="input-standar"/>
+                    </VBox>
+
+                    <!-- ── Tanggal Masuk ─────────────────── -->
+                    <VBox spacing="7">
+                        <Label text="Tanggal Masuk" styleClass="label-judul"/>
+                        <DatePicker fx:id="dpTglMasuk"
+                                    maxWidth="Infinity"
+                                    style="-fx-border-color: #CBD5E1;
+                                           -fx-border-radius: 8;
+                                           -fx-font-size: 14px;"/>
+                    </VBox>
+
+                    <Separator/>
+
+                    <!-- ── Pembayaran ────────────────────── -->
+                    <VBox spacing="12">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Total Tagihan"
+                                   style="-fx-font-size: 15px;
+                                          -fx-font-weight: bold;
+                                          -fx-text-fill: #1E293B;"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="lblSubtotalLayanan"
+                                   text="Rp 0"
+                                   style="-fx-font-size: 20px;
+                                          -fx-font-weight: bold;
+                                          -fx-text-fill: #2563EB;"/>
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <Label text="Nominal Bayar" styleClass="label-sekunder"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <TextField fx:id="txtBayar"
+                                       promptText="0"
+                                       prefWidth="160"
+                                       styleClass="input-standar"
+                                       style="-fx-alignment: center-right; -fx-padding: 8 12;"/>
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Kembalian" styleClass="label-sekunder"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="lblKembalian"
+                                   text="Rp 0"
+                                   style="-fx-font-size: 14px;
+                                          -fx-font-weight: bold;
+                                          -fx-text-fill: #16A34A;"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- ── Tombol Aksi ───────────────────── -->
+                    <HBox spacing="14">
+                        <Button text="Reset"
+                                fx:id="btnReset"
+                                onAction="#handleReset"
+                                prefWidth="120"
+                                styleClass="btn-sekunder"/>
+                        <Button text="💾  Simpan Transaksi"
+                                fx:id="btnSimpan"
+                                onAction="#handleSimpan"
+                                HBox.hgrow="ALWAYS"
+                                maxWidth="Infinity"
+                                styleClass="btn-utama"
+                                style="-fx-font-size: 15px;"/>
+                    </HBox>
+
+                </VBox>
+            </VBox>
+        </ScrollPane>
+
+        <!-- ── PANEL KANAN: Statistik + Tabel Terkini ──────── -->
+        <VBox HBox.hgrow="ALWAYS"
+              style="-fx-padding: 26; -fx-spacing: 20;">
+
+            <!-- Kartu statistik (3 kolom) -->
+            <HBox spacing="18">
+
+                <VBox HBox.hgrow="ALWAYS" spacing="10" styleClass="card-stat">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="📄" style="-fx-font-size: 20px;"/>
+                        <Label text="Hari Ini" styleClass="label-sekunder"/>
+                    </HBox>
+                    <Label fx:id="lblStatHariIni" text="0"
+                           styleClass="stat-angka"
+                           style="-fx-text-fill: #1E293B;"/>
+                    <Label text="Total transaksi masuk" styleClass="label-sub"/>
+                </VBox>
+
+                <VBox HBox.hgrow="ALWAYS" spacing="10" styleClass="card-stat">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="⚙" style="-fx-font-size: 20px;"/>
+                        <Label text="Proses" styleClass="label-sekunder"/>
+                    </HBox>
+                    <Label fx:id="lblStatProses" text="0"
+                           styleClass="stat-angka"
+                           style="-fx-text-fill: #DC2626;"/>
+                    <Label text="Masuk, dicuci, disetrika" styleClass="label-sub"/>
+                </VBox>
+
+                <VBox HBox.hgrow="ALWAYS" spacing="10" styleClass="card-stat">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="✅" style="-fx-font-size: 20px;"/>
+                        <Label text="Selesai" styleClass="label-sekunder"/>
+                    </HBox>
+                    <Label fx:id="lblStatSelesai" text="0"
+                           styleClass="stat-angka"
+                           style="-fx-text-fill: #16A34A;"/>
+                    <Label text="Selesai, belum diambil" styleClass="label-sub"/>
+                </VBox>
+            </HBox>
+
+            <!-- Card tabel transaksi terkini -->
+            <VBox VBox.vgrow="ALWAYS" spacing="16" styleClass="card">
+
+                <HBox alignment="CENTER_LEFT">
+                    <VBox HBox.hgrow="ALWAYS" spacing="4">
+                        <Label text="Transaksi Terkini"
+                               style="-fx-font-size: 17px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: #1E293B;"/>
+                        <Label text="Setiap layanan ditampilkan terpisah dengan statusnya"
+                               styleClass="label-sub"/>
+                    </VBox>
+                    <Button text="Lihat Semua →"
+                            fx:id="btnRiwayat"
+                            onAction="#handleRiwayat"
+                            styleClass="btn-link"
+                            style="-fx-font-size: 14px;"/>
+                </HBox>
+
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <ComboBox fx:id="cboFilterStatus"
+                              prefWidth="200"
+                              styleClass="input-standar"/>
+                    <Label fx:id="lblJumlahTransaksi"
+                           text="Menampilkan 0 data"
+                           styleClass="label-sub"/>
+                </HBox>
+
+                <TableView fx:id="tblTransaksiTerkini"
+                           VBox.vgrow="ALWAYS"
+                           styleClass="tabel-bersih">
+                    <columns>
+                        <TableColumn fx:id="colTrxId"        text="ID Transaksi" prefWidth="150"/>
+                        <TableColumn fx:id="colTrxPelanggan" text="Pelanggan"    prefWidth="160"/>
+                        <TableColumn fx:id="colTrxLayanan"   text="Layanan"      prefWidth="130"/>
+                        <TableColumn fx:id="colTrxBerat"     text="Berat"        prefWidth="75"/>
+                        <TableColumn fx:id="colTrxSubtotal"  text="Subtotal"     prefWidth="110"/>
+                        <TableColumn fx:id="colTrxEstimasi"  text="Est. Selesai" prefWidth="115"/>
+                        <TableColumn fx:id="colTrxStatus"    text="Status"       prefWidth="120"/>
+                        <TableColumn fx:id="colTrxAksi"      text="Aksi"         prefWidth="170"/>
+                    </columns>
+                    <placeholder>
+                        <VBox alignment="CENTER" spacing="12">
+                            <Label text="🧾" style="-fx-font-size: 36px;"/>
+                            <Label text="Belum ada transaksi aktif" styleClass="label-sub"/>
+                        </VBox>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </VBox>
+    </HBox>
+</VBox>

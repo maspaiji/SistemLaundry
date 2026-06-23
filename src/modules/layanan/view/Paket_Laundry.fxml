@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="modules.layanan.controller.LayananController" style="-fx-background-color: #f8fafc;">
+    <top>
+        <VBox spacing="5">
+            <padding>
+                <Insets top="25" right="25" bottom="25" left="25" />
+            </padding>
+            
+            <BorderPane>
+                <left>
+                    <VBox spacing="4">
+                        <Label text="Data Layanan" style="-fx-font-size: 26px; -fx-font-weight: 800; -fx-text-fill: #0f172a;" />
+                        <Label text="Kelola jenis layanan, harga, dan estimasi waktu pengerjaan." style="-fx-text-fill: #64748b; -fx-font-size: 14px;" />
+                    </VBox>
+                </left>
+                <right>
+                    <HBox spacing="15" alignment="CENTER_RIGHT">
+                        <TextField fx:id="txtCari" promptText="🔍 Cari layanan..." style="-fx-background-radius: 10; -fx-padding: 8 12; -fx-pref-width: 280; -fx-border-color: #cbd5e1; -fx-border-radius: 10; -fx-background-color: #ffffff;" />
+                        <Button text="+ Tambah Layanan" onAction="#handleTambahLayanan" style="-fx-background-color: #1e3a8a; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-padding: 10 18; -fx-background-radius: 10; -fx-cursor: hand;" />
+                    </HBox>
+                </right>
+            </BorderPane>
+        </VBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;">
+            <content>
+                <FlowPane fx:id="cardContainer" hgap="25" vgap="25">
+                    <padding>
+                        <Insets top="10" right="25" bottom="25" left="25" />
+                    </padding>
+                </FlowPane>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>
